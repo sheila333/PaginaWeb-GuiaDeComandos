@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Guía Interactiva CMD y PowerShell</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <h1>Guía Interactiva de Comandos</h1>
+
+    <!-- BOTONES PRINCIPALES -->
+    <div class="botones-principales">
+        <button onclick="mostrarSeccion('cmd')">CMD</button>
+        <button onclick="mostrarSeccion('powershell')">PowerShell</button>
+    </div>
+
+    <!-- SECCIÓN CMD -->
+    <div id="cmd" class="seccion oculto">
+
+        <h2>CMD</h2>
+
+        <button class="categoria" onclick="toggleCategoria(this)">Procesador y Sistema</button>
+        <div class="contenido">
+            <p><strong>systeminfo</strong> → Muestra información detallada del sistema.</p>
+            <p><strong>perfmon /report</strong> → Genera un informe completo de rendimiento.</p>
+        </div>
+
+        <button class="categoria" onclick="toggleCategoria(this)">Disco Duro</button>
+        <div class="contenido">
+            <p><strong>chkdsk C: /f /r</strong> → Revisa y repara errores en el disco.</p>
+            <p><strong>fsutil dirty query C:</strong> → Comprueba si el volumen está “sucio”.</p>
+        </div>
+
+        <button class="categoria" onclick="toggleCategoria(this)">Memoria RAM</button>
+        <div class="contenido">
+            <p><strong>mdsched.exe</strong> → Diagnóstico de memoria.</p>
+            <p><strong>systeminfo</strong> → Muestra memoria instalada.</p>
+        </div>
+
+        <button class="categoria" onclick="toggleCategoria(this)">Archivos del Sistema</button>
+        <div class="contenido">
+            <p><strong>sfc /scannow</strong> → Repara archivos dañados.</p>
+            <p><strong>DISM /Online /Cleanup-Image /RestoreHealth</strong> → Repara imagen de Windows.</p>
+        </div>
+
+    </div>
+
+    <!-- SECCIÓN POWERSHELL -->
+    <div id="powershell" class="seccion oculto">
+
+        <h2>PowerShell</h2>
+
+        <button class="categoria" onclick="toggleCategoria(this)">Procesador y Sistema</button>
+        <div class="contenido">
+            <p><strong>Get-WmiObject Win32_Processor</strong> → Información del CPU.</p>
+            <p><strong>Get-ComputerInfo</strong> → Datos completos del sistema.</p>
+            <p><strong>Get-Process | Sort-Object CPU -Descending</strong> → Procesos que más CPU consumen.</p>
+        </div>
+
+        <button class="categoria" onclick="toggleCategoria(this)">Disco Duro</button>
+        <div class="contenido">
+            <p><strong>Get-PhysicalDisk</strong> → Estado de discos físicos.</p>
+            <p><strong>Get-WmiObject Win32_LogicalDisk</strong> → Espacio libre.</p>
+            <p><strong>Repair-Volume -DriveLetter C -Scan</strong> → Escanea disco.</p>
+        </div>
+
+        <button class="categoria" onclick="toggleCategoria(this)">Memoria RAM</button>
+        <div class="contenido">
+            <p><strong>Get-WmiObject Win32_PhysicalMemory</strong> → Información RAM.</p>
+            <p><strong>Get-Counter '\Memory\Available MBytes'</strong> → Memoria disponible.</p>
+        </div>
+
+        <button class="categoria" onclick="toggleCategoria(this)">Batería</button>
+        <div class="contenido">
+            <p><strong>powercfg /batteryreport</strong> → Reporte detallado batería.</p>
+            <p><strong>Get-WmiObject Win32_Battery</strong> → Estado básico batería.</p>
+        </div>
+
+        <button class="categoria" onclick="toggleCategoria(this)">Programas y Actualizaciones</button>
+        <div class="contenido">
+            <p><strong>Get-WmiObject Win32_Product</strong> → Programas instalados.</p>
+            <p><strong>Get-Package</strong> → Lista paquetes.</p>
+            <p><strong>Get-WindowsUpdateLog</strong> → Historial actualizaciones.</p>
+        </div>
+
+    </div>
+
+<script src="script.js"></script>
+</body>
+</html>
