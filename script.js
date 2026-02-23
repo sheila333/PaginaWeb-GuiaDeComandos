@@ -1,9 +1,29 @@
-function mostrarSeccion(id) {
+function mostrarSeccion(id, boton) {
 
-    document.getElementById("cmd").classList.add("oculto");
-    document.getElementById("powershell").classList.add("oculto");
+    const cmd = document.getElementById("cmd");
+    const ps = document.getElementById("powershell");
 
-    document.getElementById(id).classList.remove("oculto");
+    const seccion = document.getElementById(id);
+    const flecha = boton.querySelector(".flecha-principal");
+
+    // Si ya está visible → cerrar
+    if (!seccion.classList.contains("oculto")) {
+        seccion.classList.add("oculto");
+        flecha.classList.remove("rotar");
+        return;
+    }
+
+    // Cerrar ambas
+    cmd.classList.add("oculto");
+    ps.classList.add("oculto");
+
+    // Quitar rotación a todas las flechas
+    document.querySelectorAll(".flecha-principal")
+        .forEach(f => f.classList.remove("rotar"));
+
+    // Abrir seleccionada
+    seccion.classList.remove("oculto");
+    flecha.classList.add("rotar");
 }
 
 function toggleCategoria(boton) {

@@ -8,12 +8,39 @@
 <body>
 
     <h1>Guía Interactiva de Comandos</h1>
+    <div class="info-materia">
+    <h2>Sistemas Operativos</h2>
+    <p>
+        La materia de Sistemas Operativos estudia el funcionamiento interno
+        de los sistemas que administran los recursos de una computadora.
+        Se enfoca en la gestión del procesador, memoria RAM, almacenamiento,
+        procesos y dispositivos de entrada y salida.
+    </p>
+
+    <p>
+        También analiza cómo el sistema operativo permite la interacción
+        entre el usuario y el hardware, garantizando seguridad, estabilidad
+        y eficiencia en el funcionamiento del equipo.
+    </p>
+</div>
+
+<div class="intro-comandos">
+    <p>
+        A continuación, te presentamos una guía de comandos en 
+        <strong>CMD</strong> y <strong>PowerShell</strong> que te permitirán 
+        verificar el estado de tu computador, diagnosticar problemas 
+        y obtener información detallada del sistema.
+    </p>
+</div>
 
     <!-- BOTONES PRINCIPALES -->
-    <div class="botones-principales">
-        <button onclick="mostrarSeccion('cmd')">CMD</button>
-        <button onclick="mostrarSeccion('powershell')">PowerShell</button>
-    </div>
+    <button onclick="mostrarSeccion('cmd', this)">
+        CMD <span class="flecha-principal">▼</span>
+    </button>
+
+    <button onclick="mostrarSeccion('powershell', this)">
+        PowerShell <span class="flecha-principal">▼</span>
+    </button>
 
     <!-- SECCIÓN CMD -->
     <div id="cmd" class="seccion oculto">
